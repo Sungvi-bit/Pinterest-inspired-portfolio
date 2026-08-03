@@ -1,0 +1,591 @@
+/* --- Core Resets & Editorial Variables --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #f7f5f0;        /* Premium Off-White Warm Editorial Paper */
+    --text-color: #161616;      /* High contrast rich book-print ink black */
+    --muted-color: #555555;     
+    --magazine-pink: #e8c5d0;   /* Signature Editorial Pink Block Fill */
+    --magazine-pink-hover: #d4a3b3; 
+    --border-style: 1px solid #161616;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Dark Mode Adaptation --- */
+body.dark-theme {
+    --bg-color: #121212;
+    --text-color: #f7f5f0;
+    --muted-color: #aaaaaa;
+    --border-style: 1px solid #f7f5f0;
+    --magazine-pink: #3a262c;   /* Refined Dark-Edition Muted Pink Tone */
+    --magazine-pink-hover: #543941;
+}
+
+/* --- Fixed Top Magazine Header --- */
+.magazine-header {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: var(--border-style);
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-color);
+    z-index: 1000;
+    transition: background-color 0.4s ease;
+}
+
+.brand {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+#theme-toggle {
+    background: none;
+    border: var(--border-style);
+    padding: 5px 12px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-color);
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+#theme-toggle:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin-left: 20px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.nav-links a:hover {
+    opacity: 0.6;
+}
+
+/* --- Core Page Spread Architecture --- */
+main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.page-spread {
+    min-height: 90vh;
+    padding: 80px 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Bottom Page Footers */
+.page-footer-marker {
+    position: absolute;
+    bottom: 20px;
+    right: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.marker-line {
+    width: 30px;
+    height: 1px;
+    background-color: var(--text-color);
+    display: inline-block;
+}
+
+/* --- PAGE 1: COVER LAYOUT --- */
+.cover-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.sub-tag {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--muted-color);
+    display: block;
+    margin-bottom: 20px;
+}
+
+.main-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+    line-height: 1.15;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+}
+
+.italic-text {
+    font-style: italic;
+}
+
+.issue-date {
+    margin-top: 30px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.featured-graphic-frame {
+    position: relative;
+    width: 100%;
+    height: 520px;
+}
+
+.editorial-pink-block {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 100%;
+    height: 100%;
+    background-color: var(--magazine-pink);
+    z-index: 1;
+    transition: background-color 0.4s ease;
+}
+
+.cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+    border: var(--border-style);
+    filter: grayscale(100%);
+    transition: filter 0.5s ease;
+}
+
+.cover-img:hover {
+    filter: grayscale(0%);
+}
+
+/* --- PAGE 2: MANIFESTO SPREAD --- */
+.editorial-columns {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 80px;
+}
+
+.editorial-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.pull-quote {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    line-height: 1.35;
+    font-style: italic;
+    padding-left: 30px;
+    border-left: 3px solid var(--text-color);
+}
+
+.magazine-headline {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    line-height: 1.2;
+    font-weight: 400;
+    margin-bottom: 35px;
+}
+
+.body-paragraph {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--muted-color);
+    margin-bottom: 25px;
+}
+
+.dropcap::first-letter {
+    font-family: var(--font-serif);
+    font-size: 4.2rem;
+    float: left;
+    margin-right: 15px;
+    line-height: 0.9;
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+/* --- PAGE 3: THE SKILLS MATRIX --- */
+.skills-magazine-layout {
+    display: grid;
+    grid-template-columns: 0.6fr 1.4fr;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.matrix-hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.giant-num {
+    font-family: var(--font-serif);
+    font-size: 9rem;
+    font-weight: 400;
+    line-height: 0.8;
+    color: var(--text-color);
+}
+
+.matrix-sub {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--muted-color);
+    max-width: 250px;
+}
+
+.matrix-columns-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.matrix-col h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.pink-accent-bar {
+    width: 100%;
+    height: 6px;
+    background-color: var(--magazine-pink);
+    margin-bottom: 25px;
+    transition: background-color 0.4s ease;
+}
+
+.matrix-col ul {
+    list-style: none;
+}
+
+.matrix-col li {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.tag-detail {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted-color);
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+/* --- PAGES 4, 5, 6: INDIVIDUAL PROJECT SPREADS --- */
+.project-magazine-spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.project-visual-side {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.img-container {
+    width: 100%;
+    height: 440px;
+    border: var(--border-style);
+    overflow: hidden;
+    position: relative;
+}
+
+.style-pink-bg {
+    background-color: var(--magazine-pink);
+    padding: 20px;
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%);
+    transition: all 0.5s ease;
+}
+
+.img-container:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+}
+
+.project-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: var(--border-style);
+    padding-top: 20px;
+    gap: 15px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.8rem;
+}
+
+.stat-box strong {
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.stat-box span {
+    color: var(--muted-color);
+}
+
+.case-number {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted-color);
+    display: block;
+    margin-bottom: 15px;
+}
+
+.project-headline {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 30px;
+}
+
+.project-narrative {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-family: var(--font-sans);
+    font-weight: 400;
+}
+
+.project-narrative-sub {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--muted-color);
+    margin-bottom: 40px;
+}
+
+.editorial-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    padding: 12px 24px;
+    border: var(--border-style);
+    background-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.editorial-btn:hover {
+    background-color: var(--magazine-pink-hover);
+}
+
+.layout-reversed .project-text-side {
+    grid-column: 1;
+}
+.layout-reversed .project-visual-side {
+    grid-column: 2;
+}
+
+/* --- PAGE 7: ARTISTIC INTERLUDE --- */
+.interlude-page {
+    background-color: var(--magazine-pink);
+    text-align: center;
+    color: #161616 !important;
+    transition: background-color 0.4s ease;
+}
+
+.interlude-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.interlude-tag {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    display: block;
+    margin-bottom: 25px;
+}
+
+.giant-interlude-text {
+    font-family: var(--font-serif);
+    font-size: 3.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+    font-style: italic;
+}
+
+/* --- PAGE 8: BACK COVER LAYOUT (Splits Text Directories & Portrait 2) --- */
+.back-cover-layout {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.huge-footer-text {
+    font-family: var(--font-serif);
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    text-align: center;
+    font-weight: 400;
+    letter-spacing: -3px;
+    margin-bottom: 60px;
+}
+
+.back-cover-columns {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: end;
+    border-top: var(--border-style);
+    padding-top: 40px;
+}
+
+.footer-directory {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.directory-column h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted-color);
+    margin-bottom: 15px;
+}
+
+.contact-link {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.05rem;
+}
+
+.contact-link:hover {
+    text-decoration: underline;
+}
+
+.alignment-right {
+    grid-column: span 2;
+    margin-top: 30px;
+    border-top: 1px dashed var(--muted-color);
+    padding-top: 20px;
+}
+
+.colophon {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.colophon-sub {
+    font-size: 0.75rem;
+    color: var(--muted-color);
+    line-height: 1.5;
+}
+
+/* Back Cover Portrait Frame Layout Placement */
+.contact-portrait-frame {
+    width: 100%;
+    border: var(--border-style);
+    background-color: var(--magazine-pink);
+    padding: 15px;
+}
+
+.contact-profile-img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%);
+    transition: filter 0.5s ease;
+}
+
+.contact-profile-img:hover {
+    filter: grayscale(0%);
+}
+
+/* --- Responsive Adaptations --- */
+@media (max-width: 1024px) {
+    .cover-layout,
+    .editorial-columns,
+    .skills-magazine-layout,
+    .project-magazine-spread,
+    .back-cover-columns {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .layout-reversed .project-text-side,
+    .layout-reversed .project-visual-side {
+        grid-column: unset;
+    }
+
+    .matrix-columns-container {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-directory {
+        grid-template-columns: 1fr;
+    }
+
+    .alignment-right {
+        grid-column: span 1;
+    }
+
+    .magazine-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    main {
+        padding: 0 20px;
+    }
+}
